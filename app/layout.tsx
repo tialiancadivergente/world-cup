@@ -41,9 +41,9 @@ const mulish = Mulish({
 })
 
 export const metadata: Metadata = {
-  title: "O Resgate dos Relacionamentos",
+  title: "Desafio da Copa do Mundo - Programa de Indicacao 2026",
   description:
-    "Faça seu diagnóstico de dependência emocional gratuito e descubra como aumentar seu nível de permissão.",
+    "O Brasil inteiro vai atras do hexa. O Agente Divergente vai atras do dele.",
   icons: {
     icon: '/images/cropped-Alianca-Divergente-Logotipo-Favicon-32x32.png',
     shortcut: '/images/cropped-Alianca-Divergente-Logotipo-Favicon-32x32.png',
