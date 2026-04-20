@@ -101,9 +101,15 @@
 .wc-hero-ball,
 .wc-hero-title,
 .wc-hero-sub,
-.wc-hero-dates {
+.wc-hero-dates,
+.wc-buzzlead-root {
   position: relative;
   z-index: 1;
+}
+
+.wc-buzzlead-root {
+  width: 100%;
+  max-width: 400px;
 }
 
 .wc-hero-badge {
@@ -522,6 +528,10 @@
     gap: 0.5rem;
     font-size: 13px;
     margin: 1.25rem 0;
+  }
+
+  .wc-buzzlead-root {
+    max-width: 320px;
   }
 
   .wc-sep {

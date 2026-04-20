@@ -33,6 +33,31 @@ const premios = [
 ];
 
 export default function Home() {
+  const initBuzzleadWidget = () => {
+    const buzzleadWindow = window as Window & {
+      __wcBuzzleadInitialized?: boolean;
+      inicializeWidget?: () => void;
+      setEventsToOpenModal?: () => void;
+      loadModalPlugin?: () => void;
+    };
+
+    if (buzzleadWindow.__wcBuzzleadInitialized) {
+      return;
+    }
+
+    if (typeof buzzleadWindow.inicializeWidget === "function") {
+      buzzleadWindow.inicializeWidget();
+    }
+    if (typeof buzzleadWindow.setEventsToOpenModal === "function") {
+      buzzleadWindow.setEventsToOpenModal();
+    }
+    if (typeof buzzleadWindow.loadModalPlugin === "function") {
+      buzzleadWindow.loadModalPlugin();
+    }
+
+    buzzleadWindow.__wcBuzzleadInitialized = true;
+  };
+
   return (
     <>
       <main className="world-cup-page">
@@ -60,7 +85,7 @@ export default function Home() {
             <strong>01/06/2026</strong>
           </div>
 
-          <div id="buzzlead-root" />
+          <div id="buzzlead-root" className="wc-buzzlead-root" />
         </section>
 
         <div className="wc-divider" />
@@ -195,7 +220,11 @@ export default function Home() {
       <Script id="wc-campaign-id" strategy="afterInteractive">
         {`window.campaignId = "VZRX";`}
       </Script>
-      <Script src="https://static.buzzlead.com.br/widget.js" strategy="afterInteractive" />
+      <Script
+        src="https://static.buzzlead.com.br/widget.js"
+        strategy="afterInteractive"
+        onLoad={initBuzzleadWidget}
+      />
     </>
   );
 }
